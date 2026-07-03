@@ -1,0 +1,24 @@
+Print the reversed string.
+ANSWER
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        /* Enter your code here. Read input from STDIN. Print output to STDOUT. Your class should be named Solution. */
+        Scanner sc=new Scanner(System.in);
+        Stack <String> st=new Stack<>();
+        String []s=sc.nextLine().split(" ");
+        int n=s.length;
+        for(int i=0;i<n;i++)
+        {
+            st.push(s[i]);
+        }
+        while(!st.isEmpty())
+        {
+            System.out.print(st.pop()+" ");
+        }
+        
+    }
+}
