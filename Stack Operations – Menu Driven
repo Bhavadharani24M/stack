@@ -1,0 +1,63 @@
+ Implement a stack where the following operations are supported:
+
+1 X → Push element X into the stack
+
+2 → Pop element from the stack
+
+3 → Peek (print the top element of the stack)
+
+4 → Check if stack is empty (Yes or No)
+
+5 → Print the stack elements from top to bottom
+
+6 → Terminate the program
+ANSWER
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        /* Enter your code here. Read input from STDIN. Print output to STDOUT. Your class should be named Solution. */
+        Scanner sc=new Scanner(System.in);
+        Stack <Integer> st=new Stack<>();
+        while(true){
+            int n=sc.nextInt();
+            if(n==1)
+            {
+                int a=sc.nextInt();
+                st.push(a);
+            }
+            else if(n==2)
+            {
+                if(st.isEmpty()) System.out.println("Empty"); 
+                else{
+                     st.pop();
+                     System.out.println();
+                }
+            }
+            else if(n==3)
+            {
+                if(st.isEmpty()) System.out.println("Empty");
+                else System.out.println(st.peek());
+                
+            }
+            else if(n==4)
+            {
+                if(st.isEmpty()) System.out.println("Yes");
+                else System.out.println("No");
+            }
+            else if(n==5)
+            {
+                for(int i=st.size()-1;i>=0;i--)
+                {
+                    System.out.print(st.get(i)+" ");
+                }
+            }
+            else if(n==6)
+            {
+                return;
+            }
+        }
+    }
+}
