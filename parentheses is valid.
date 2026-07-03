@@ -1,0 +1,35 @@
+ to check whether a given string of parentheses is valid. A string is valid if brackets are closed in the correct order
+ANSWER
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+        /* Enter your code here. Read input from STDIN. Print output to STDOUT. Your class should be named Solution. */
+        Scanner sc=new Scanner(System.in);
+        Stack <Character> st=new Stack<>();
+        String s=sc.nextLine();
+        int n=s.length();
+        for(int i=0;i<n;i++)
+        {
+            char c=s.charAt(i);
+            if(c=='{'||c=='('||c=='[')
+            {
+                st.push(c);
+            }
+            else {
+                if(st.isEmpty()) {System.out.print("Invalid"); return;}
+                char t=st.pop();
+                if((c=='}' && t!='{')||(c==']' && t!='[')||(c==')' && t!='('))
+                {
+                    System.out.print("Invalid");
+                    return;
+                }
+                
+            }
+        }
+        if(st.isEmpty()) System.out.print("Valid");
+        else System.out.print("Invalid");
+    }
+}
